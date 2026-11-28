@@ -49,3 +49,12 @@ the district results had been seen.
 
 The plan-specified model is reported as a sensitivity analysis: the columns `*_planprior` in `outputs/a3_districts.csv`
 and the flag counts in `outputs/a3_summary.csv`.
+
+## D5. Variance estimation clusters on primary sampling units without stratum terms (recorded 28 November 2026, while drafting)
+
+The plan (section 4) names sampling weights, strata and primary sampling units with Taylor linearisation. The code
+(`src/survey_glm.py`, `wmean` in `src/02_analysis.py`) uses the weights and a cluster-robust (linearised) variance with
+primary sampling units as clusters, but does not include the strata. With clusters sampled within strata, leaving out
+the stratification usually gives equal or slightly larger standard errors, so the confidence intervals are, if anything,
+conservative. Point estimates are unaffected. This was noticed while the manuscript was being drafted, after the
+results had been seen; the analysis was not changed.
