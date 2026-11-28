@@ -3,6 +3,7 @@ message: "If you use this code, its outputs or its analysis plan, please cite it
 title: "Wrong drug, wrong child? Antibiotics, ORS and zinc for childhood diarrhoea in India: pre-registered analysis plan"
 type: software
 version: "0.1.0"
+doi: "10.5281/zenodo.24629724"
 date-released: "2026-11-28"
 authors:
   - family-names: "Siddalingaiah"

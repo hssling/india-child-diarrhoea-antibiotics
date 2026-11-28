@@ -6,6 +6,8 @@ Code and derived outputs for a study by Siddalingaiah H S.
 tabulated or modelled, and released as v0.1.0 with a Zenodo DOI. The extraction (`src/01_extract.py`) and a precision
 check computed from sample sizes only (`docs/PRECISION_CHECK.md`) preceded it. Code and outputs follow in later releases.
 
+**Archived:** analysis plan v0.1.0, doi:[10.5281/zenodo.24629725](https://doi.org/10.5281/zenodo.24629725) (concept DOI: [10.5281/zenodo.24629724](https://doi.org/10.5281/zenodo.24629724)).
+
 ## Data
 
 NFHS-4 and NFHS-5 unit-level files from the DHS Program (registration required). Unit-level survey files are not redistributed; obtain them from the original provider.
@@ -26,4 +28,4 @@ Code: MIT (`LICENSE`). Derived aggregate outputs: CC BY 4.0 (`LICENSE-DATA`).
 
 ## Citation
 
-See `CITATION.cff`. The DOI is added at the first release.
+See `CITATION.cff`.
