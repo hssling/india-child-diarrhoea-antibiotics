@@ -1,9 +1,10 @@
 # Antibiotics instead of ORS and zinc for watery diarrhoea in Indian children: provider, nutritional status and districts
 
-Code and derived outputs for a study by Siddalingaiah H S and Preethi Ashok Masali.
+Code and derived outputs for a study by Siddalingaiah H S.
 
-**Status:** in preparation. The analysis plan is released here before any outcome is analysed; that
-release carries a Zenodo DOI and serves as the pre-registration. Code and outputs follow in later releases.
+**Status:** analysis plan v1.0 frozen on 28 November 2026 (`docs/ANALYSIS_PLAN.md`) before any treatment outcome was
+tabulated or modelled, and released as v0.1.0 with a Zenodo DOI. The extraction (`src/01_extract.py`) and a precision
+check computed from sample sizes only (`docs/PRECISION_CHECK.md`) preceded it. Code and outputs follow in later releases.
 
 ## Data
 

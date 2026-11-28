@@ -1,6 +1,9 @@
 # Analysis plan: wrong drug, wrong child? Antibiotics, ORS and zinc for childhood diarrhoea in India
 
-Version 1.0 (DRAFT - not yet frozen). Antibiotic, ORS and zinc use among children under five with diarrhoea, by first
+Version 1.0, frozen 28 November 2026. Author: Siddalingaiah H S (Shridevi Institute of Medical Sciences and Research
+Hospital, Tumkur, India). Any departure from this plan will be reported as a deviation with its reason.
+
+Antibiotic, ORS and zinc use among children under five with diarrhoea, by first
 source of care, nutritional status and district, National Family Health Survey 2019-21 (NFHS-5) with replication in
 2015-16 (NFHS-4).
 
@@ -97,4 +100,5 @@ use, ORS-zinc, coincidence); NFHS-4 replication; State change.
 
 ## 6. Target journals
 
-Archives of Disease in Childhood (hybrid; no fee on the subscription route) or Indian Pediatrics (to be confirmed).
+Indian Pediatrics (fee status to be verified on the journal's site before submission); alternative: Archives of Disease
+in Childhood (hybrid; no fee on the subscription route).
