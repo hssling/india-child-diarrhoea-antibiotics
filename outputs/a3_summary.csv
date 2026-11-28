@@ -1,0 +1,2 @@
+districts,national_abx_pct,national_orszinc_pct,prior_precision_abx,prior_precision_orszinc,state_sd_logit_abx,state_sd_logit_orszinc,flag_high_abx_planprior,flag_low_orszinc_planprior,flag_both_planprior,sd_direct_abx,sd_eb_abx,eb_abx_p10,eb_abx_p90,flag_high_abx,flag_low_orszinc,flag_both
+705,17.0,22.8,34.6,22.1,0.288,0.355,58,96,11,12.9,4.7,10.7,22.26,41,76,8

@@ -1,8 +1,8 @@
 cff-version: 1.2.0
 message: "If you use this code, its outputs or its analysis plan, please cite it as below."
-title: "Wrong drug, wrong child? Antibiotics, ORS and zinc for childhood diarrhoea in India: pre-registered analysis plan"
+title: "Antibiotics, ORS and zinc for childhood diarrhoea in India: source of care, targeting and districts (code, analysis plan and aggregate results)"
 type: software
-version: "0.1.0"
+version: "1.0.0"
 doi: "10.5281/zenodo.24629724"
 date-released: "2026-11-28"
 authors:

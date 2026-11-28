@@ -1,0 +1,17 @@
+round,item,label,value,low,high,n,p_exp,p_ref
+5,prevalence_fever,"Fever among non-bloody diarrhoea, %",39.054643117293935,37.82826548033212,40.28102075425575,13857,,
+5,prevalence_ari,"ARI symptoms among non-bloody diarrhoea, %",17.40382858586794,16.44612677757714,18.361530394158745,13855,,
+5,share_without_base,"Courses without indication: bloody or severe wasting (primary), %",83.18720196303082,,,2667,,
+5,share_without_base_fever,"Courses without indication: plus fever, %",43.37956097631066,,,2667,,
+5,share_without_base_ari,"Courses without indication: plus ARI symptoms, %",63.783025326188096,,,2667,,
+5,share_without_base_fever_ari,"Courses without indication: plus fever or ARI symptoms, %",40.11756533796492,,,2667,,
+5,abx_diff_fever,"Antibiotic use, fever yes minus no (adjusted pp)",5.877896928578036,4.052376428060513,7.703417429095559,13082,20.506446377265224,14.628549448687188
+5,abx_diff_ari,"Antibiotic use, ari yes minus no (adjusted pp)",6.214772548307182,3.5750020014292736,8.854543095185091,13079,22.03524299965482,15.820470451347637
+4,prevalence_fever,"Fever among non-bloody diarrhoea, %",38.85652859991879,37.823997119431816,39.88906008040576,20013,,
+4,prevalence_ari,"ARI symptoms among non-bloody diarrhoea, %",15.896526808906838,15.133997446942308,16.65905617087137,20001,,
+4,share_without_base,"Courses without indication: bloody or severe wasting (primary), %",81.04446608477846,,,4594,,
+4,share_without_base_fever,"Courses without indication: plus fever, %",42.790626452649946,,,4594,,
+4,share_without_base_ari,"Courses without indication: plus ARI symptoms, %",65.29706465485398,,,4594,,
+4,share_without_base_fever_ari,"Courses without indication: plus fever or ARI symptoms, %",40.05705453323444,,,4594,,
+4,abx_diff_fever,"Antibiotic use, fever yes minus no (adjusted pp)",6.58629731629346,4.667256838676127,8.505337793910794,19122,23.442739099170073,16.85644178287661
+4,abx_diff_ari,"Antibiotic use, ari yes minus no (adjusted pp)",4.66560759199402,1.9298798453511443,7.401335338636896,19110,23.382609948197114,18.717002356203093
