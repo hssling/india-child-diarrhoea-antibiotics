@@ -59,7 +59,7 @@ def main():
                 sub = d[d["flag"] == lab]
                 if len(sub):
                     sub.plot(ax=ax, color=c, edgecolor="white" if lab != "Neither" else "#d0d0d0", linewidth=0.15)
-            handles = [Patch(facecolor=c, edgecolor="#999999", label=f"{lab} ({int((d['flag'] == lab).sum())})") for lab, c in FLAG.items()]
+            handles = [Patch(facecolor=c, edgecolor="#999999", label=lab)   # counts are of districts, given in the text; polygons differ (parents, Delhi) for lab, c in FLAG.items()]
             handles.append(Patch(facecolor=NOEST, edgecolor="#bdbdbd", hatch="////", label="No district estimate"))
             # reserve the same slot a colourbar takes in the other panels, so all three maps share one geometry
             cax, _ = matplotlib.colorbar.make_axes(ax, orientation="horizontal", shrink=0.6, pad=0.01, aspect=30)
@@ -68,8 +68,8 @@ def main():
         states.boundary.plot(ax=ax, color=INK2, linewidth=0.45)
         ax.set_title(title, loc="center", fontsize=10.5, weight="bold", pad=4)
         ax.axis("off")
-    note = ("NFHS-5 (2019-21), children under five with diarrhoea in the previous two weeks. District estimates shrunk by empirical Bayes "
-             "(State-specific prior). Flags: posterior probability >= 0.9 of being above (antibiotic) or below (ORS-zinc) the national value. "
+    note = ("NFHS-5 (2019-21), children under five with diarrhoea in the previous two weeks. District estimates shrunk by three-level empirical Bayes "
+             "(districts within States, States toward the national mean). Flags: posterior probability >= 0.9 of being above (antibiotic) or below (ORS-zinc) the national value. "
              "Boundaries: Local Government Directory / Survey of India / Bhuvan compilation. Hatched: no estimate (districts created after the survey "
              "frame with unconfirmed or multiple parents; Mumbai and Delhi not delineated by NFHS district; Leh, whose official polygon is mostly outside the surveyed area; areas not surveyed).")
     os.makedirs(OUT, exist_ok=True)

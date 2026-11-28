@@ -31,3 +31,21 @@ jointly by marginal maximum likelihood on Kish effective sample sizes.
 In the regression models for antibiotic without ORS and antimotility drugs, a few State indicator terms have
 non-positive estimated variances because those States have no events. These are nuisance terms; the variances of the
 exposure terms are positive and all reported estimates are unaffected in definition.
+
+## D4. District prior: State means shrunk toward the national mean (28 November 2026, after district results were seen)
+
+The plan (section 4) specifies a beta-binomial prior with a State-specific mean fitted by marginal maximum likelihood.
+In States and Union Territories with one to four districts this mean is estimated from the same few districts it is
+meant to stabilise. Where none of their children received the treatment, it falls to the boundary and the posterior
+collapses (Lakshadweep and Dadra & Nagar Haveli and Daman & Diu: antibiotic estimate 0.0%, interval 0.0-0.0). Small
+Union Territories were also flagged on a prior built from 8-16 children (Yanam, Karaikal, Lakshadweep).
+
+The primary district model is therefore three-level. District proportions follow Beta(mu_s phi, (1 - mu_s) phi), and
+State logit means follow Normal(mu0, tau^2). mu0, tau and phi are fitted by marginal maximum likelihood, with the
+State means integrated out by 40-node Gauss-Hermite quadrature. District posteriors are mixtures over the State
+mean, so uncertainty about a small State's mean widens its districts' intervals. The plan's model is the limiting
+case as tau grows large. Because tau is estimated, no threshold on State size is needed. This change was made after
+the district results had been seen.
+
+The plan-specified model is reported as a sensitivity analysis: the columns `*_planprior` in `outputs/a3_districts.csv`
+and the flag counts in `outputs/a3_summary.csv`.
