@@ -139,7 +139,7 @@ def dag():
         "hh": (5.5, 5.4, "Household: mother's education,\nwealth, caste or tribe,\nreligion, residence", INK2, "solid"),
         "state": (9.5, 5.4, "State\n(health system, supply)", INK2, "solid"),
         "ind": (1.9, 0.7, "Bloody diarrhoea, severe wasting\n(guideline indications)", INK2, "solid"),
-        "sev": (6.9, 0.7, "Illness severity: fever, ARI symptoms,\ndehydration, duration\n(partly measured)", INK2, "dashed"),
+        "sev": (6.9, 0.7, "Illness severity: fever, cough with\nfast breathing, dehydration,\nduration (partly measured)", INK2, "dashed"),
     }
     box = {}
     for k, (x, y, lab, col, ls) in nodes.items():
