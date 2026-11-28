@@ -1,0 +1,13 @@
+contrast,assumed_p,deff,mde_pp
+pharmacy vs public facility,0.2,1.5,6.1
+severe wasting vs not,0.2,1.5,4.4
+pharmacy vs public facility,0.2,2.5,7.9
+severe wasting vs not,0.2,2.5,5.7
+pharmacy vs public facility,0.3,1.5,7.0
+severe wasting vs not,0.3,1.5,5.1
+pharmacy vs public facility,0.3,2.5,9.1
+severe wasting vs not,0.3,2.5,6.6
+pharmacy vs public facility,0.5,1.5,7.7
+severe wasting vs not,0.5,1.5,5.6
+pharmacy vs public facility,0.5,2.5,9.9
+severe wasting vs not,0.5,2.5,7.2

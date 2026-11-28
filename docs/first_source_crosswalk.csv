@@ -1,0 +1,46 @@
+round,h44a_code,label_in_recode,first_source_group
+5,11,Government hospital,public_facility
+5,12,AYUSH,ayush
+5,13,government dispensary,public_facility
+5,14,UHC / UHP / UFWC,public_facility
+5,15,CHC / rural hospital / block PHC,public_facility
+5,16,PHC / additional PHC,public_facility
+5,17,Sub-centre / ANM,public_facility
+5,18,government mobile clinic,public_facility
+5,19,camp,public_facility
+5,21,"Private hospital, clinic",private_hospital_doctor
+5,22,Pharmacy,pharmacy
+5,23,Private doctor,private_hospital_doctor
+5,24,Private paramedic,informal_other
+5,25,Private AYUSH,ayush
+5,26,Other private health,informal_other
+5,31,Shop,informal_other
+5,32,Friend / relative,informal_other
+5,33,Public anganwadi / ICDS centre,community_health_worker
+5,34,Public ASHA,community_health_worker
+5,35,Other public health sector,public_facility
+5,36,NGO or trust hospital / clinic,private_hospital_doctor
+5,96,Other,informal_other
+4,11,Public: Govt./Municipal Hospital,public_facility
+4,12,Public: Vaidya/Hakim/Homeopath (AYUSH),ayush
+4,13,Public: Govt. Dispensary,public_facility
+4,14,Public: UHC/UHP/UFWC,public_facility
+4,15,Public: CHC/Rural Hospital/Block PHC,public_facility
+4,16,Public: PHC/Additional PHC,public_facility
+4,17,Public: Sub-Centre/ANM,public_facility
+4,18,Public: Govt. Mobile Clinic,public_facility
+4,19,Public: Camp,public_facility
+4,21,Private: Hospital,private_hospital_doctor
+4,22,Private: Pharmacy/Drugstore,pharmacy
+4,23,Private: Doctor/Clinic,private_hospital_doctor
+4,24,Private: Paramedic,informal_other
+4,25,Private: Vaidya/Hakim/Homeopath (AYUSH),ayush
+4,26,Other Private Health,informal_other
+4,31,NGO or Trust Hospital/Clinic,private_hospital_doctor
+4,32,Public: Anganwadi/ICDS Centre,community_health_worker
+4,33,Public: ASHA,community_health_worker
+4,34,Other Public Health,public_facility
+4,35,Shop,informal_other
+4,36,Traditional Healer,informal_other
+4,37,Friend/Relative,informal_other
+4,96,Other,informal_other
