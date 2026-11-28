@@ -1,0 +1,26 @@
+polygon_name,nfhs5_parent_name,nfhs5_parent_code,source,note
+Kallakurichi,Viluppuram,607.0,https://en.wikipedia.org/wiki/Kallakurichi_district,
+Tenkasi,Tirunelveli,628.0,https://en.wikipedia.org/wiki/Tenkasi_district,
+Ranipet,Vellore,605.0,https://en.wikipedia.org/wiki/Ranipet_district,
+Tirupathur,Vellore,605.0,https://en.wikipedia.org/wiki/Tirupathur_district,
+Chengalpattu,Kancheepuram,604.0,https://en.wikipedia.org/wiki/Chengalpattu_district,
+Mulugu,Jayashankar Bhupalapally,888.0,https://mulugu.telangana.gov.in/,
+Narayanpet,Mahabubnagar,895.0,https://narayanpet.telangana.gov.in/history/,
+Jhargram,Paschim Medinipur,344.0,https://en.wikipedia.org/wiki/Jhargram_district,
+Kalimpong,Darjiling,327.0,https://en.wikipedia.org/wiki/Kalimpong_district (parent read from page summary only),
+Alipurduar,Jalpaiguri,328.0,https://en.wikipedia.org/wiki/Alipurduar_district,
+Kamjong,Ukhrul,279.0,https://en.wikipedia.org/wiki/Kamjong_district,
+Kakching,Thoubal,276.0,https://en.wikipedia.org/wiki/Kakching_district,
+Jiribam,Imphal East,278.0,https://en.wikipedia.org/wiki/Jiribam_district,
+Kangpokpi,Senapati,272.0,https://en.wikipedia.org/wiki/Kangpokpi_district,
+Tengnoupal,Chandel,280.0,https://en.wikipedia.org/wiki/Tengnoupal_district,
+Noney,Tamenglong,273.0,https://en.wikipedia.org/wiki/Noney_district,
+Pherzawl,Churachandpur,274.0,https://pherzawl.nic.in/history/,
+Pakke Kessang,East Kameng,247.0,https://en.wikipedia.org/wiki/Pakke-Kessang_district,
+Shi Yomi,West Siang,809.0,https://en.wikipedia.org/wiki/Shi_Yomi_district,
+Niwari,Tikamgarh,424.0,https://en.wikipedia.org/wiki/Niwari_district,
+Khawzawl,,,see note,left unshaded: parent not named in sources read
+Hnahthial,,,see note,left unshaded: parent not named in sources read
+Kamle,,,see note,left unshaded: two parents (Lower and Upper Subansiri)
+Lower Siang,,,see note,left unshaded: two parents (West and East Siang)
+Lepa Rada,,,see note,left unshaded: sources conflict (West Siang vs Lower Siang)

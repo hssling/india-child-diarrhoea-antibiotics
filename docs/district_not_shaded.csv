@@ -1,0 +1,6 @@
+polygon_name,state,reason
+Mumbai,Maharashtra,one polygon covers NFHS-5 districts Mumbai and Mumbai Suburban
+Delhi,Delhi,one polygon covers the 11 NFHS-5 districts of Delhi
+Muzaffarabad,Jammu and Kashmir,not surveyed by NFHS
+Mirpur,Jammu and Kashmir,not surveyed by NFHS
+Leh,Ladakh,"official polygon (about 155,000 km2) includes Aksai Chin and Gilgit-Baltistan, not surveyed by NFHS; the Leh estimate (16 children) is reported in the table only"

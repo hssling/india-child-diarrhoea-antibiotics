@@ -17,3 +17,8 @@ submission/
 __pycache__/
 .pytest_cache/
 .venv/
+
+# Results stay local until the release that accompanies submission (precision-check outputs are public).
+outputs/*.csv
+!outputs/precision_*.csv
+outputs/figures/

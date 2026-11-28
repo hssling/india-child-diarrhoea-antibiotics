@@ -1,0 +1,20 @@
+district,district_name,state_name,issue,year
+3,Leh(Ladakh),Ladakh,NFHS-5 district without a polygon,
+518,Mumbai Suburban,Maharashtra,NFHS-5 district without a polygon,
+519,Mumbai,Maharashtra,NFHS-5 district without a polygon,
+837,Central,Nct Of Delhi,NFHS-5 district without a polygon,
+838,East,Nct Of Delhi,NFHS-5 district without a polygon,
+839,New Delhi,Nct Of Delhi,NFHS-5 district without a polygon,
+840,North,Nct Of Delhi,NFHS-5 district without a polygon,
+841,North East,Nct Of Delhi,NFHS-5 district without a polygon,
+842,North West,Nct Of Delhi,NFHS-5 district without a polygon,
+843,Shahdara,Nct Of Delhi,NFHS-5 district without a polygon,
+844,South,Nct Of Delhi,NFHS-5 district without a polygon,
+845,South East,Nct Of Delhi,NFHS-5 district without a polygon,
+846,South West,Nct Of Delhi,NFHS-5 district without a polygon,
+847,West,Nct Of Delhi,NFHS-5 district without a polygon,
+996,Khawzawl,Mizoram,polygon without an NFHS-5 district,2019
+994,Hnahthial,Mizoram,polygon without an NFHS-5 district,2019
+779,Lower Siang,Arunachal Pradesh,polygon without an NFHS-5 district,2018
+784,Lepa Rada,Arunachal Pradesh,polygon without an NFHS-5 district,2018
+778,Kamle,Arunachal Pradesh,polygon without an NFHS-5 district,2018
