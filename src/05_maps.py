@@ -59,7 +59,8 @@ def main():
                 sub = d[d["flag"] == lab]
                 if len(sub):
                     sub.plot(ax=ax, color=c, edgecolor="white" if lab != "Neither" else "#d0d0d0", linewidth=0.15)
-            handles = [Patch(facecolor=c, edgecolor="#999999", label=lab)   # counts are of districts, given in the text; polygons differ (parents, Delhi) for lab, c in FLAG.items()]
+            # no counts in the legend: flags are counted by district in the text; polygons differ (parents, Delhi)
+            handles = [Patch(facecolor=c, edgecolor="#999999", label=lab) for lab, c in FLAG.items()]
             handles.append(Patch(facecolor=NOEST, edgecolor="#bdbdbd", hatch="////", label="No district estimate"))
             # reserve the same slot a colourbar takes in the other panels, so all three maps share one geometry
             cax, _ = matplotlib.colorbar.make_axes(ax, orientation="horizontal", shrink=0.6, pad=0.01, aspect=30)
