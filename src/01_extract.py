@@ -32,6 +32,7 @@ TREAT = ["h13", "h13b", "h14", "h15", "h15a", "h15b", "h15c", "h15d", "h15e", "h
 SOURCES = [f"h12{c}" for c in "abcdefghijklmnopqrstuvwxyz"]
 KR_COLS = (["v001", "v002", "v003", "bidx", "b5", "b4", "b19", "b3", "v008", "bord", "v005", "v021", "v022", "v024", "v025",
             "v012", "v106", "v130", "s116", "v190", "v191", "midx", "v006", "v007", "h11", "h11b", "h38", "h39", "h44a", "h44b",
+            "h22", "h31", "h31b",
             "hw70", "hw71", "hw72", "hw1"] + SOURCES + TREAT)
 
 
@@ -101,7 +102,7 @@ def main():
                         "age_m": d["b19"] if "b19" in d else d["v008"] - d["b3"]})
     out["first_source"] = d["h44a"].map(cw)
     out["any_source"] = (d[[c for c in SOURCES[:24] if c in d]] == 1).any(axis=1).astype(int)
-    for c in ["h11b", "h38", "h39", "h44a", "h44b", "hw70", "hw71", "hw72", "hw1", "b4", "bord", "v012", "v106", "v130", "s116",
+    for c in ["h11b", "h22", "h31", "h31b", "h38", "h39", "h44a", "h44b", "hw70", "hw71", "hw72", "hw1", "b4", "bord", "v012", "v106", "v130", "s116",
               "v190", "v191", "midx"] + SOURCES + TREAT:
         if c in d:
             out[c] = d[c]

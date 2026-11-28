@@ -58,3 +58,42 @@ primary sampling units as clusters, but does not include the strata. With cluste
 the stratification usually gives equal or slightly larger standard errors, so the confidence intervals are, if anything,
 conservative. Point estimates are unaffected. This was noticed while the manuscript was being drafted, after the
 results had been seen; the analysis was not changed.
+
+## D6. Post hoc analyses added at internal review (28 November 2026, after all results were seen)
+
+None of these was in the plan; each is labelled post hoc wherever reported (`src/07_strengthen.py`, outputs `x1`-`x7`).
+Fever (H22) and cough with short, rapid breaths (H31, H31B; the DHS definition of symptoms of acute respiratory
+infection) were added to the extract (`src/01_extract.py`; existing columns unchanged on re-extraction).
+
+1. Other possible indications: share of children given antibiotics without bloody diarrhoea, severe wasting, fever or
+   cough with fast breathing; adjusted antibiotic use by fever and by cough with fast breathing; first-source contrasts
+   among children with neither.
+2. Misclassification: an unknown pill, syrup or injection (H15G, H15I) counted as an antibiotic (upper bound).
+3. Unmeasured confounding: E-values for the pharmacy-public risk ratios.
+4. Doubly robust estimation (augmented inverse probability weighting) of the pharmacy-public contrasts.
+5. Benjamini-Hochberg q values across the 25 first-source contrasts in each survey.
+6. First-source contrasts adjusted also for fever and cough with fast breathing; among children with a single source
+   of care (or none); among children aged 6-59 months. Targeting among care-seekers (with and without adjustment for
+   fever and cough with fast breathing) and among children aged 6-59 months. ORS among children given an antibiotic,
+   by first source.
+7. District inference: Kish effective sizes divided by the national design effect for clustering; expected number of
+   false flags; median shrinkage weight.
+
+## D7. Departures from the plan identified at internal review (28 November 2026)
+
+1. Pooled pharmacy contrast: the plan says "round as a covariate"; the model used State effects specific to each round,
+   which absorb round and also allow State effects to differ between rounds.
+2. "Adding any pharmacy contact" (plan section 4) had been run as a replacement exposure with children who sought no
+   care in the reference group. It is now run as written (an added covariate in the first-source model), and the
+   exposure version is restricted to children for whom care was sought.
+3. Models are complete-case for covariates (about 5% of children, mostly missing caste or tribe); this was not stated
+   in the plan.
+4. Wasting (z < -2) and stunting (height-for-age z < -2), defined in the plan, are reported descriptively only.
+5. Exploratory feeding outcome: H39 code 1 ("never gave food", young infants) is now excluded rather than coded as not
+   fed.
+6. State change counts in the text are restricted to units with at least 50 children in each survey, because Wald
+   intervals are unreliable in smaller cells; all units remain in the supplementary table.
+
+Timing of the plan: frozen in commit 636f235 (28 November 2026, 19:54 IST) and archived on Zenodo
+(doi:10.5281/zenodo.24629725, recorded in commit d6f68eb, 19:56 IST) before the first commit of outcome-analysis code
+(2b80dd4, 20:21 IST). The precision check that preceded the freeze used sample sizes only.

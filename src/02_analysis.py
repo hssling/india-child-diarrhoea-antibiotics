@@ -48,8 +48,16 @@ def prepare(r):
     # (H39 4-5 = about the same or more) during the illness, codes from the recode's .DO value labels
     ug, ui = yn(d["h15g"]), yn(d["h15i"])
     o["unknown_med"] = np.where((ug == 1) | (ui == 1), 1.0, np.where((ug == 0) & (ui == 0), 0.0, np.nan))
+    # post hoc (src/07_strengthen.py): other possible indications and an upper bound for antibiotic use
+    o["fever"] = yn(d["h22"])
+    cough = d["h31"].map({2: 1.0, 0: 0.0})
+    rapid = d["h31b"].map({1: 1.0, 0: 0.0})
+    o["ari"] = np.where(cough == 0, 0.0, np.where((cough == 1) & (rapid == 1), 1.0,
+                                                  np.where((cough == 1) & (rapid == 0), 0.0, np.nan)))  # DHS: cough with short, rapid breaths
+    o["abx_upper"] = np.where((o["abx"] == 1) | (o["unknown_med"] == 1), 1.0,
+                              np.where((o["abx"] == 0) & (o["unknown_med"] == 0), 0.0, np.nan))
     o["more_fluids"] = d["h38"].map({5: 1.0, 0: 0.0, 2: 0.0, 3: 0.0, 4: 0.0})
-    o["cont_feeding"] = d["h39"].map({4: 1.0, 5: 1.0, 0: 0.0, 1: 0.0, 2: 0.0, 3: 0.0})
+    o["cont_feeding"] = d["h39"].map({4: 1.0, 5: 1.0, 0: 0.0, 2: 0.0, 3: 0.0})   # code 1 "never gave food" (young infants) excluded
     o["ors"] = d["h13"].map({1: 1.0, 2: 1.0, 0: 0.0})
     zinc = yn(d["h15e"])
     o["ors_zinc"] = np.where((o["ors"] == 1) & (zinc == 1), 1.0, np.where((o["ors"] == 0) | (zinc == 0), 0.0, np.nan))
@@ -59,8 +67,13 @@ def prepare(r):
     src = d["first_source"].where(d["any_source"] == 1, "no_care").replace({"ayush": "informal_other"})
     o["source"] = src
     o["any_pharmacy"] = (d["h12k"] == 1).astype(float)
+    src_cols = [f"h12{c}" for c in "abcdefghijklmnopqrstuvwx" if f"h12{c}" in d]
+    o["n_sources"] = (d[src_cols] == 1).sum(axis=1)
     whz = d["hw72"].where(d["hw72"] < 9996) / 100
     o["severe_wasting"] = (whz < -3).astype(float).where(whz.notna())
+    o["wasting"] = (whz < -2).astype(float).where(whz.notna())
+    haz = d["hw70"].where(d["hw70"] < 9996) / 100
+    o["stunting"] = (haz < -2).astype(float).where(haz.notna())
     o["age_cat"] = pd.cut(d["age_m"], [-1, 5, 11, 23, 35, 59], labels=["0-5", "6-11", "12-23", "24-35", "36-59"]).astype(str)
     o["female"] = (d["b4"] == 2).astype(float)
     o["bord_cat"] = pd.cut(d["bord"], [0, 1, 2, 3, 99], labels=["1", "2", "3", "4+"]).astype(str)
@@ -121,8 +134,9 @@ def standardised(fit, data, var, levels, ref):
     return pd.DataFrame(rows)
 
 
-def adjusted(data, outcome, var, levels, ref, extra=""):
+def adjusted(data, outcome, var, levels, ref, extra="", extra_cols=()):
     cols = [outcome, var, "weight", "psu", "age_cat", "female", "bord_cat", "educ", "wealth", "caste", "religion", "rural", "state"]
+    cols += [c for c in extra_cols if c not in cols]
     cc = data[cols].dropna().copy()
     cc = cc[cc[var].isin(levels)]
     f = f"{outcome} ~ C({var}, Treatment('{ref}')) + {ADJ}{extra}"
@@ -257,9 +271,15 @@ def main():
         t.insert(0, "variant", name)
         sens.append(t)
     nb = d5[d5["bloody"] == 0].copy()
-    nb["pharm"] = nb["any_pharmacy"].map({1.0: "any_pharmacy", 0.0: "no_pharmacy"})
-    t = adjusted(nb, "abx", "pharm", ["no_pharmacy", "any_pharmacy"], "no_pharmacy")
-    t.insert(0, "variant", "any pharmacy contact (secondary exposure)")
+    # plan wording "adding any pharmacy contact": first-source model with any pharmacy contact as an added covariate
+    t = adjusted(nb, "abx", "source", SOURCES, "public_facility", extra=" + any_pharmacy", extra_cols=["any_pharmacy"])
+    t.insert(0, "variant", "any pharmacy contact added as covariate")
+    sens.append(t)
+    # any pharmacy contact as the exposure, among children for whom care was sought (deviation D7)
+    cs = nb[nb["source"] != "no_care"].copy()
+    cs["pharm"] = cs["any_pharmacy"].map({1.0: "any_pharmacy", 0.0: "no_pharmacy"})
+    t = adjusted(cs, "abx", "pharm", ["no_pharmacy", "any_pharmacy"], "no_pharmacy")
+    t.insert(0, "variant", "any pharmacy contact as exposure, care sought only")
     sens.append(t)
     SE = pd.concat(sens)
     SE.to_csv(os.path.join(OUT, "sens_antibiotic.csv"), index=False)
@@ -299,7 +319,7 @@ def main():
         nb["any"] = "all"
         for var, levels in (("age_cat", ["0-5", "6-11", "12-23", "24-35", "36-59"]), ("female", [1.0]),
                             ("educ", ["none", "primary", "secondary", "higher"]), ("wealth", ["1", "2", "3", "4", "5"]),
-                            ("caste", ["sc", "st", "obc", "other"]), ("rural", [1]), ("severe_wasting", [1.0])):
+                            ("caste", ["sc", "st", "obc", "other"]), ("rural", [1]), ("severe_wasting", [1.0]), ("wasting", [1.0]), ("stunting", [1.0])):
             for s in ["all"] + SOURCES:
                 g = nb if s == "all" else nb[nb["source"] == s]
                 for lv in levels:
