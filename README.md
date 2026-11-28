@@ -8,8 +8,9 @@ v1.0) was frozen on 28 November 2026 in commit 636f235 and archived as v0.1.0 be
 committed (first such commit 2b80dd4). Every departure from the plan, and every analysis added after results were seen,
 is listed with its timing in `docs/DEVIATIONS.md` (D1-D7).
 
-**Archived:** concept DOI [10.5281/zenodo.24629724](https://doi.org/10.5281/zenodo.24629724) (all versions);
-analysis plan v0.1.0 [10.5281/zenodo.24629725](https://doi.org/10.5281/zenodo.24629725).
+**Archived:** v1.0.0 [10.5281/zenodo.24631949](https://doi.org/10.5281/zenodo.24631949); analysis plan v0.1.0
+[10.5281/zenodo.24629725](https://doi.org/10.5281/zenodo.24629725); concept DOI (all versions)
+[10.5281/zenodo.24629724](https://doi.org/10.5281/zenodo.24629724).
 
 ## Data
 
