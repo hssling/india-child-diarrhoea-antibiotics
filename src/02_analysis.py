@@ -72,6 +72,20 @@ def prepare(r):
     return o
 
 
+def harmonise_state(name):
+    """Comparable State/UT units across rounds: '&' and 'and' spellings unified; Delhi; Ladakh (separate in NFHS-5) joined
+    to Jammu and Kashmir as in NFHS-4; Dadra and Nagar Haveli and Daman and Diu (separate in NFHS-4) joined as in NFHS-5."""
+    s = " ".join(str(name).replace("&", " and ").split()).lower()
+    if "delhi" in s:
+        return "Delhi"
+    if s.startswith(("jammu", "ladakh")):
+        return "Jammu and Kashmir (including Ladakh)"
+    if s.startswith(("dadra", "daman")):
+        return "Dadra and Nagar Haveli and Daman and Diu"
+    small = {"and", "of"}
+    return " ".join(w if w in small else w.capitalize() for w in s.split())
+
+
 def wmean(y, w, psu):
     """Weighted mean (%) with linearised SE (clusters as PSUs)."""
     ok = y.notna()
@@ -213,7 +227,7 @@ def main():
             e = {}
             for r, d in D.items():
                 nb = d[d["bloody"] == 0].copy()
-                nb["sname"] = nb["state"].map(codes[str(r)]).fillna(nb["state"]).str.replace(r".*Delhi.*", "Delhi", regex=True)
+                nb["sname"] = nb["state"].map(codes[str(r)]).fillna(nb["state"]).map(harmonise_state)
                 keys = ["India"] if level == "national" else sorted(nb["sname"].dropna().unique())
                 for k in keys:
                     g = nb if k == "India" else nb[nb["sname"] == k]
