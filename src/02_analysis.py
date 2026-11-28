@@ -4,7 +4,7 @@ sensitivity analyses. District estimates (aim 3) are in 03_districts.py.
 Design: sampling weights, PSU clusters (Taylor linearisation via a cluster-robust sandwich). Adjusted percentages by
 marginal standardisation with delta-method 95% CIs.
 
-Usage:  python -I src/02_analysis.py      writes outputs/a1_*.csv, a2_*.csv, a4_*.csv, sens_*.csv
+Usage:  python -I src/02_analysis.py      writes outputs/a1_*.csv, a2_*.csv, a4_*.csv, sens_*.csv, explor_*.csv, desc_*.csv
 """
 import json
 import os
@@ -41,6 +41,15 @@ def prepare(r):
     pill, inj = yn(d["h15"]), yn(d["h15b"])
     o["abx"] = np.where((pill == 1) | (inj == 1), 1.0, np.where((pill == 0) & (inj == 0), 0.0, np.nan))
     o["abx_pill"] = pill
+    # sensitivity: "don't know" (8) counted as not given
+    raw_p, raw_i = d["h15"], d["h15b"]
+    o["abx_dkno"] = np.where((raw_p == 1) | (raw_i == 1), 1.0, np.where(raw_p.notna() & raw_i.notna(), 0.0, np.nan))
+    # exploratory: unknown pill/syrup (H15G) or unknown injection (H15I); fluids (H38 5 = more) and feeding
+    # (H39 4-5 = about the same or more) during the illness, codes from the recode's .DO value labels
+    ug, ui = yn(d["h15g"]), yn(d["h15i"])
+    o["unknown_med"] = np.where((ug == 1) | (ui == 1), 1.0, np.where((ug == 0) & (ui == 0), 0.0, np.nan))
+    o["more_fluids"] = d["h38"].map({5: 1.0, 0: 0.0, 2: 0.0, 3: 0.0, 4: 0.0})
+    o["cont_feeding"] = d["h39"].map({4: 1.0, 5: 1.0, 0: 0.0, 1: 0.0, 2: 0.0, 3: 0.0})
     o["ors"] = d["h13"].map({1: 1.0, 2: 1.0, 0: 0.0})
     zinc = yn(d["h15e"])
     o["ors_zinc"] = np.where((o["ors"] == 1) & (zinc == 1), 1.0, np.where((o["ors"] == 0) | (zinc == 0), 0.0, np.nan))
@@ -226,7 +235,8 @@ def main():
     variants = {"primary (non-bloody)": (d5[d5["bloody"] == 0], "abx"),
                 "all diarrhoea incl. bloody": (d5, "abx"),
                 "antibiotic = pills or syrups only": (d5[d5["bloody"] == 0], "abx_pill"),
-                "care sought only": (d5[(d5["bloody"] == 0) & (d5["source"] != "no_care")], "abx")}
+                "care sought only": (d5[(d5["bloody"] == 0) & (d5["source"] != "no_care")], "abx"),
+                "don't know counted as no": (d5[d5["bloody"] == 0], "abx_dkno")}
     for name, (dd, oc) in variants.items():
         lv = [s for s in SOURCES if s in set(dd["source"])]
         t = adjusted(dd, oc, "source", lv, "public_facility")
@@ -242,6 +252,58 @@ def main():
     print("\nSENSITIVITY - antibiotic, adjusted difference vs reference (pp), NFHS-5:")
     print(SE[SE["level"].isin(["pharmacy", "private_hospital_doctor", "informal_other", "no_care", "any_pharmacy"])][
         ["variant", "level", "n_model", "diff_pp", "diff_low", "diff_high"]].round(1).to_string(index=False))
+
+    # ---------------- Exploratory (plan section 4, labelled as such): weighted % by first source, non-bloody
+    ex = []
+    for r, d in D.items():
+        nb = d[d["bloody"] == 0]
+        for oc, lab in (("unknown_med", "Unknown pill, syrup or injection"), ("more_fluids", "Offered more to drink"),
+                        ("cont_feeding", "Feeding continued (same or more)")):
+            for s in ["all"] + SOURCES:
+                g = nb if s == "all" else nb[nb["source"] == s]
+                m, se, n = wmean(g[oc], g["weight"], g["psu"])
+                ex.append({"round": r, "outcome": lab, "source": s, "n": n, "pct": m, "low": m - Z * se, "high": m + Z * se})
+    pd.DataFrame(ex).to_csv(os.path.join(OUT, "explor_by_source.csv"), index=False)
+    sw = []
+    for r, d in D.items():
+        nb = d[d["bloody"] == 0]
+        for q in sorted(nb["wealth"].dropna().unique()):
+            g = nb[nb["wealth"] == q]
+            for s in SOURCES:
+                m, se, n = wmean((g["source"] == s).astype(float), g["weight"], g["psu"])
+                sw.append({"round": r, "wealth_quintile": q, "source": s, "n": n, "pct": m, "low": m - Z * se, "high": m + Z * se})
+    pd.DataFrame(sw).to_csv(os.path.join(OUT, "explor_source_by_wealth.csv"), index=False)
+
+    # ---------------- Descriptives: sample flow and characteristics by first source (NFHS-5 and NFHS-4)
+    flow, desc = [], []
+    for r, d in D.items():
+        flow.append({"round": r, "diarrhoea": len(d), "bloody": int((d["bloody"] == 1).sum()),
+                     "bloody_unknown": int(d["bloody"].isna().sum()), "non_bloody": int((d["bloody"] == 0).sum()),
+                     "non_bloody_valid_whz": int(((d["bloody"] == 0) & d["severe_wasting"].notna()).sum()),
+                     "non_bloody_severe_wasting": int(((d["bloody"] == 0) & (d["severe_wasting"] == 1)).sum())})
+        nb = d[d["bloody"] == 0].copy()
+        nb["any"] = "all"
+        for var, levels in (("age_cat", ["0-5", "6-11", "12-23", "24-35", "36-59"]), ("female", [1.0]),
+                            ("educ", ["none", "primary", "secondary", "higher"]), ("wealth", ["1", "2", "3", "4", "5"]),
+                            ("caste", ["sc", "st", "obc", "other"]), ("rural", [1]), ("severe_wasting", [1.0])):
+            for s in ["all"] + SOURCES:
+                g = nb if s == "all" else nb[nb["source"] == s]
+                for lv in levels:
+                    y = (g[var] == lv).astype(float).where(g[var].notna())
+                    m, se, n = wmean(y, g["weight"], g["psu"])
+                    desc.append({"round": r, "variable": var, "level": str(lv), "source": s, "n_valid": n,
+                                 "n_level": int((g[var] == lv).sum()), "pct": m})
+        for s in ["all"] + SOURCES:
+            g = nb if s == "all" else nb[nb["source"] == s]
+            m, se, n = wmean(pd.Series(1.0, index=g.index), g["weight"], g["psu"])
+            desc.append({"round": r, "variable": "n", "level": "", "source": s, "n_valid": len(g), "n_level": len(g),
+                         "pct": 100 * g["weight"].sum() / nb["weight"].sum()})
+    pd.DataFrame(flow).to_csv(os.path.join(OUT, "desc_flow.csv"), index=False)
+    pd.DataFrame(desc).to_csv(os.path.join(OUT, "desc_by_source.csv"), index=False)
+    print("\nFLOW:"); print(pd.DataFrame(flow).to_string(index=False))
+    print("\nEXPLORATORY (NFHS-5, all non-bloody):")
+    E = pd.DataFrame(ex)
+    print(E[(E["round"] == 5)].pivot(index="source", columns="outcome", values="pct").round(1).to_string())
 
 
 if __name__ == "__main__":
